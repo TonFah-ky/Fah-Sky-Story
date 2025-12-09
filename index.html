@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAH|SKY STORY | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* --- HERO --- */
+    .hero {
+      position: relative;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .hero-text {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #fff;
+      background: rgba(0,0,0,0.5);
+      padding: 15px 25px;
+      border-radius: 10px;
+    }
+
+    /* --- UPDATES --- */
+    .updates-preview article {
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      background-color: #f9f9f9;
+    }
+    .updates-preview article:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .updates-preview article img {
+      display: block;
+      margin-top: 10px;
+      border-radius: 8px;
+    }
+
+    /* --- VIDEO --- */
+    .video-updates {
+      margin-top: 40px;
+      text-align: center;
+    }
+    .video-updates h2 {
+      margin-bottom: 20px;
+    }
+    .video-container {
+      display: flex;
+      justify-content: center;
+    }
+    .video-container iframe {
+      width: 300px;
+      height: 170px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .video-container iframe:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    .video-button {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #555;
+      color: #fff;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.2s;
+    }
+    .video-button:hover { background:#777; }
+
+    @media (max-width:768px) {
+      .video-container iframe { width:90%; height:180px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <h1>FAH|SKY STORY</h1>
+      <p>Your source for updates and stories</p>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="updates.html">Updates</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.php">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <img src="JASP.er.jpg" alt="JASP.ER Banner" id="heroImage">
+      <div class="hero-text">
+        <h2>Welcome to FAH|SKY STORY</h2>
+        <p>Discover the latest in T-POP and Thai Entertainment, featuring JASP.ER — the rising stars redefining the genre.</p>
+      </div>
+    </section>
+
+    <section class="updates-preview">
+      <h2>Latest Highlights</h2>
+      <div id="latest-updates"></div>
+    </section>
+
+    <section class="video-updates">
+      <h2>MUSIC</h2>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/YpVjU4OJ4Ms" frameborder="0" allowfullscreen></iframe>
+      </div>
+      <a href="gallery.html#music" class="video-button">See All Music Videos</a>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div id="updateModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 FAH|SKY STORY | Designed by a Multimedia Arts Student</p>
+  </footer>
+
+<script>
+/* HERO IMAGE CAROUSEL */
+const hero = document.getElementById('heroImage');
+const heroImages = ['JASP.er.jpg']; 
+let currentHero = 0;
+
+setInterval(() => {
+  currentHero = (currentHero + 1) % heroImages.length;
+  hero.style.opacity = 0;
+  setTimeout(() => {
+    hero.src = heroImages[currentHero];
+    hero.style.opacity = 1;
+  }, 500);
+}, 5000);
+
+/* LATEST 2 UPDATES */
+const updates = [
+  {
+    title: "New Song Release & Official Logo",
+    text: "JASP.ER releases a new single yesterday December 4 and unveils their official logo...",
+    img: "jasp.er official logo.jpg",
+    link: "update-touch.html"
+  },
+  {
+    title: "New Performance Announcement",
+    text: "JASP.ER is set to perform at the 2025 T-POP Awards...",
+    img: "",
+    dataFull: "JASP.ER is set to perform at the 2025 T-POP Awards! Fans can expect a live rendition of 'Take It Off'."
+  }
+];
+
+const latestContainer = document.getElementById("latest-updates");
+updates.forEach(update => {
+  const article = document.createElement("article");
+  article.className = "update-item";
+  if (update.link) article.setAttribute("onclick", `location.href='${update.link}'`);
+  if (update.dataFull) article.setAttribute("data-full", update.dataFull);
+  article.innerHTML = `
+    <h3>${update.title}</h3>
+    <p>${update.text}</p>
+    ${update.img ? `<img src="${update.img}" style="width:150px; margin-top:10px;">` : ''}
+  `;
+  latestContainer.appendChild(article);
+});
+
+/* MODAL SYSTEM */
+const modal = document.getElementById('updateModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalText = document.getElementById('modalText');
+const closeBtn = document.querySelector('.close');
+
+function attachModalEvents() {
+  const articles = document.querySelectorAll('.updates-preview article');
+  articles.forEach(article => {
+    article.addEventListener('click', () => {
+      if (!article.dataset.full) return;
+      modal.style.display = 'block';
+      modalTitle.textContent = article.querySelector('h3').textContent;
+      modalText.textContent = article.dataset.full;
+    });
+  });
+}
+attachModalEvents();
+
+closeBtn.onclick = () => { modal.style.display = 'none'; }
+window.onclick = e => { if(e.target==modal) modal.style.display='none'; }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Updates | FAH|SKY STORY</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <h1>FAH|SKY STORY</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="updates.html" class="active">Updates</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.php">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="updates-preview">
+  <h2>Latest Highlights</h2>
+
+  <!-- UPDATE 1 – LATEST -->
+  <article class="update-item" onclick="location.href='update-touch.html'">
+      <h3>New Song Release & Official Logo</h3>
+      <p>JASP.ER releases a new single yesterday December 4 and unveils their official logo...</p>
+      <img src="jasp.er official logo.jpg" style="width:150px; margin-top:10px;">
+  </article>
+
+  <!-- UPDATE 2 -->
+  <article class="update-item" data-full="JASP.ER is set to perform at the 2025 T-POP Awards! Fans can expect a live rendition of 'Take It Off'.">
+      <h3>New Performance Announcement</h3>
+      <p>JASP.ER is set to perform at the 2025 T-POP Awards...</p>
+  </article>
+
+  <!-- UPDATE 3 -->
+  <article class="update-item" data-full="Join the official JASP.ER fan meet in Bangkok this November — registration is now open for fans worldwide.">
+      <h3>Fan Meet Event</h3>
+      <p>Join the official JASP.ER fan meet in Bangkok...</p>
+  </article>
+
+  <!-- UPDATE 4 -->
+  <article class="update-item" data-full="JASP.ER won the ‘Rookie Artist Awards’ at the ‘KAZZ AWARDS 2025’. Santa and Aou represented the group to receive the award since Joong and Pond have a tight schedule. Fah|Sky Story congratulates JASP.ER on this achievement.">
+      <h3>JASP.ER wins ‘Rookie Artist Awards’ at KAZZ AWARDS 2025</h3>
+      <p>#JASPER คว้ารางวัล ‘Rookie Artist Awards’ บนเวทีงานประกาศรางวัล ‘KAZZ AWARDS 2025’ โดยมี 2 หนุ่ม 'แซนต้า-อู๋' เป็นตัวแทนวงขึ้นรับ...</p>
+      <img src="jasper rookie award.jpg" alt="JASP.ER at KAZZ AWARDS 2025" style="width:100%; max-width:400px; border-radius:8px; margin-top:10px;">
+  </article>
+
+  <!-- UPDATE 5 -->
+  <article class="update-item update-card" onclick="location.href='updates-jasper-namechange.html'">
+      <h3>‘No Longer a Project’: JASP.ER Confirms Name Change</h3>
+      <p>The group formerly known as Project JASP.ER has officially rebranded...</p>
+      <img src="jasper_logo.jpg" alt="JASP.ER Name Change" style="width:50%; max-width:300px; margin-top:10px; border-radius:8px;">
+  </article>
+
+  </main>
+
+  <!-- Modal -->
+  <div id="updateModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 FAH|SKY STORY</p>
+  </footer>
+
+  <script>
+    const modal = document.getElementById('updateModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+    const closeBtn = document.querySelector('.close');
+    const articles = document.querySelectorAll('main article');
+
+    articles.forEach(article => {
+      article.addEventListener('click', (event) => {
+        // Blocks modal for clickable redirects
+        if (article.getAttribute("onclick")) return;
+
+        if (article.dataset.full) {
+          modal.style.display = 'block';
+          modalTitle.textContent = article.querySelector('h3').textContent;
+          modalText.textContent = article.dataset.full;
+        }
+      });
+    });
+
+    closeBtn.onclick = () => { modal.style.display = 'none'; }
+    window.onclick = (e) => { if (e.target==modal) modal.style.display='none'; }
+  </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | FAH|SKY STORY</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 20px;
+      justify-content: center;
+    }
+    .gallery img {
+      width: 200px;
+      height: auto;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .gallery img:hover { transform: scale(1.05); }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background-color: #222;
+      color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 600px;
+      width: 90%;
+      text-align: center;
+      position: relative;
+    }
+    .modal-content p { margin: 10px 0; }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+    }
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 15px;
+    }
+    .nav-buttons button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      background-color: #555;
+      color: #fff;
+      transition: background-color 0.2s;
+    }
+    .nav-buttons button:hover { background-color: #777; }
+
+    /* Video section */
+    .video-updates {
+      margin: 40px 0;
+      text-align: center;
+    }
+    .video-updates h2 { margin-bottom: 20px; }
+    .video-container {
+      display: flex;
+      flex-direction: row;
+      overflow-x: auto;
+      gap: 15px;
+      justify-content: center;
+      padding-bottom: 10px;
+    }
+    .video-container::-webkit-scrollbar { height:6px; }
+    .video-container::-webkit-scrollbar-thumb { background:#888; border-radius:3px; }
+    .video-container iframe {
+      flex:0 0 auto;
+      width:300px;
+      height:170px;
+      border:2px solid #ccc;
+      border-radius:8px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .video-container iframe:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    @media(max-width:768px){ .video-container iframe{ width:90%; height:180px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><h1>FAH|SKY STORY</h1></div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="updates.html">Updates</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="contact.php">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="gallery">
+    <h2>Gallery</h2>
+
+    <!-- --- ALL ORIGINAL IMAGES --- -->
+    <img src="jasper_logo.jpg" alt="JASPER Logo" data-info="Official JASP.ER Logo: Symbolizes group energy, unity, and initials J, A, S, P plus -ER.">
+    <img src="stage.jpg" alt="Stage Picture" data-info="JASP.ER performing pre-debut single 'Sadistic'.">
+    <img src="jasp.ep stage.jpg" alt="JASP.ER Group Photo stage" data-info="Full JASP.ER group performing on stage.">
+
+    <img src="joong.webp" alt="Joong" data-info="Joong (จุง): Member of JASP.ER, vocals & charisma.">
+    <img src="aou.jpeg" alt="Aou" data-info="Aou (อู๋): Member of JASP.ER, strong performance skills.">
+    <img src="santa.jpg" alt="Santa" data-info="Santa (แซนต้า): Member of JASP.ER, energetic dancer & singer.">
+    <img src="pond.webp" alt="Pond" data-info="Pond (ปอนด์): Member of JASP.ER, charm & rhythm.">
+
+    <img src="touch joong.jpg" alt="Joong Touch poster" data-info="Joong promotional poster for the single 'Touch'.">
+    <img src="touch auo.jpg" alt="Aou Touch poster" data-info="Aou promotional poster for the single 'Touch'.">
+    <img src="touch santa.jpg" alt="Santa Touch poster" data-info="Santa promotional poster for the single 'Touch'.">
+    <img src="touch pond.jpg" alt="Pond Touch poster" data-info="Pond promotional poster for the single 'Touch'.">
+
+    <img src="touch2 joong.jpg" alt="Joong Touch poster" data-info="Joong additional poster for 'Touch' performances.">
+    <img src="touch2 auo.jpg" alt="Aou Touch poster" data-info="Aou additional poster for 'Touch' performances.">
+    <img src="touch2 santa.jpg" alt="Santa Touch poster" data-info="Santa additional poster for 'Touch' performances.">
+    <img src="touch2 pond.jpg" alt="Pond Touch poster" data-info="Pond additional poster for 'Touch' performances.">
+
+    <img src="joongtakeitoff.jpg" alt="Joong Take It Off poster" data-info="Joong poster for JASP.ER's 'Take It Off' single.">
+    <img src="auotakeitoff.jpg" alt="Aou Take It Off poster" data-info="Aou poster for JASP.ER's 'Take It Off' single.">
+    <img src="santatakeitoff.jpg" alt="Santa Take It Off poster" data-info="Santa poster for JASP.ER's 'Take It Off' single.">
+    <img src="pondtakeitoff.jpeg" alt="Pond Take It Off poster" data-info="Pond poster for JASP.ER's 'Take It Off' single.">
+
+    <img src="sadistic2.webp" alt="JASP.ER Group" data-info="JASP.ER: Thai pop group under GMMTV & RISER MUSIC. Pre-debut single: SADISTIC.">
+    <img src="takeitoff.jpeg" alt="JASPER debut song" data-info="JASP.ER's first official debut single: TAKE IT OFF.">
+    <img src="jasper touch poster.jpg" alt="JASPER New Single" data-info="JASP.ER's new released single on December 4, 2025 : TOUCH">
+
+    <!-- --- MUSIC VIDEOS --- -->
+    <section id="music" class="video-updates">
+      <h2>MUSIC VIDEOS</h2>
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/YpVjU4OJ4Ms" frameborder="0" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/KO78TDSp_bo" frameborder="0" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/qLb9ZfWBxIw" frameborder="0" allowfullscreen></iframe>
+      </div>
+    </section>
+  </main>
+
+  <div id="infoModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <p id="modalText"></p>
+      <div class="nav-buttons">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <footer><p>&copy; 2025 FAH|SKY STORY</p></footer>
+
+<script>
+const modal = document.getElementById("infoModal");
+const modalText = document.getElementById("modalText");
+const closeBtn = document.querySelector(".close");
+const images = document.querySelectorAll(".gallery img");
+const nextBtn = document.getElementById("nextBtn");
+const prevBtn = document.getElementById("prevBtn");
+let currentIndex = 0;
+
+function showModal(index){
+  currentIndex = index;
+  modal.style.display = "flex";
+  modalText.textContent = images[index].dataset.info;
+}
+
+images.forEach((img,i)=>img.addEventListener("click",()=>showModal(i)));
+closeBtn.onclick=()=>modal.style.display="none";
+window.onclick=e=>{if(e.target==modal) modal.style.display="none";}
+nextBtn.onclick=()=>{currentIndex=(currentIndex+1)%images.length;modalText.textContent=images[currentIndex].dataset.info;}
+prevBtn.onclick=()=>{currentIndex=(currentIndex-1+images.length)%images.length;modalText.textContent=images[currentIndex].dataset.info;}
+</script>
+</body>
+</html>
